@@ -14,6 +14,7 @@ async function buildApp() {
     target: "browser",
     format: "esm",
     splitting: true,
+    loader: { ".md": "text" },
     sourcemap: isDev ? "external" : "none",
     minify: !isDev,
     naming: "[name]-[hash].[ext]",
@@ -52,16 +53,13 @@ async function buildApp() {
   }
   await Bun.write(`${OUTDIR}/index.html`, html);
 
-  // 复制 public/ 静态资源
-  try {
-    const publicFiles = await Array.fromAsync(
-      new Bun.Glob("*").scan({ cwd: "public", absolute: false })
-    );
-    for (const file of publicFiles) {
-      const content = await Bun.file(`public/${file}`).text();
-      await Bun.write(`${OUTDIR}/${file}`, content);
-    }
-  } catch {}
+  // 复制 public/ 静态资源（保留二进制内容与子目录）
+  const publicFiles = await Array.fromAsync(
+    new Bun.Glob("**/*").scan({ cwd: "public", absolute: false })
+  );
+  for (const file of publicFiles) {
+    await Bun.write(`${OUTDIR}/${file}`, Bun.file(`public/${file}`));
+  }
 
   console.log(
     `Build: ${jsName}${cssName ? ", " + cssName : ""}, index.html`

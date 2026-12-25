@@ -2,21 +2,36 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>React Native Paper - 中文文档</title>
-    <meta name="description" content="React Native 的跨平台 Material Design 组件库" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>React Native Paper 中文 · Material 3 组件库</title>
+    <meta
+      name="description"
+      content="React Native Paper 6.x 中文文档：64 个遵循 Material Design 3 的跨平台组件、主题、导航与迁移指南。"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2ede2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0b08" />
+    <meta property="og:title" content="React Native Paper 中文 · Material 3 组件库" />
+    <meta
+      property="og:description"
+      content="Material 的秩序，native 的手感。64 个组件、14 篇指南，跟随 6.0 beta。"
+    />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <script>
-      (function() {
-        const saved = localStorage.getItem('rnp-theme');
-        const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const isDark = saved ? saved === 'dark' : preferDark;
-        document.documentElement.classList.toggle('dark', isDark);
-        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+      (function () {
+        const saved = localStorage.getItem("rnp-theme");
+        const preferDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const isDark = saved ? saved === "dark" : preferDark;
+        document.documentElement.classList.toggle("dark", isDark);
+        document.documentElement.style.colorScheme = isDark ? "dark" : "light";
       })();
     </script>
   </head>

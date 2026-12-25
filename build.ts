@@ -22,6 +22,7 @@ const result = await Bun.build({
   target: "browser",
   format: "esm",
   splitting: true,
+  loader: { ".md": "text" },
   sourcemap: "none",
   minify: true,
   naming: "[name]-[hash].[ext]",
@@ -74,13 +75,12 @@ if (cssName) {
 await Bun.write(`${OUTDIR}/index.html`, html);
 console.log(`HTML: index.html`);
 
-// 复制 public/ 目录下的静态资源到 dist/
-const publicDir = await Array.fromAsync(
-  new Bun.Glob("*").scan({ cwd: "public", absolute: false })
+// 复制 public/ 目录下的静态资源到 dist/（保留二进制内容与子目录）
+const publicFiles = await Array.fromAsync(
+  new Bun.Glob("**/*").scan({ cwd: "public", absolute: false })
 );
-for (const file of publicDir) {
-  const content = await Bun.file(`public/${file}`).text();
-  await Bun.write(`${OUTDIR}/${file}`, content);
+for (const file of publicFiles) {
+  await Bun.write(`${OUTDIR}/${file}`, Bun.file(`public/${file}`));
   console.log(`Asset: ${file}`);
 }
 
